@@ -1,14 +1,14 @@
 import type { ChangeEvent } from "react";
 import type { InputFieldType } from "../../utils/types";
 
-export const InputField = ({type,placeholder,name,value, id,onChange}:InputFieldType) => {
+export const InputField = ({type,placeholder,name,value, id,onChange,step}:InputFieldType) => {
   function handleOnChange(e:ChangeEvent<HTMLInputElement, HTMLInputElement>){
       onChange && onChange(e)
   }
   return (
     <div className='flex flex-col justify-evenly'>
       <input min="0"
-        step="1" onChange={handleOnChange} type={type} name={name} value={value} placeholder={placeholder}  
+        step={step || "1"} onChange={handleOnChange} type={type} name={name} value={value} placeholder={placeholder}  
        className="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm shadow-sm placeholder-gray-400
            focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
            id={id}

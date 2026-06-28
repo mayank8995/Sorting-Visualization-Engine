@@ -46,6 +46,28 @@ export interface VisualizerForm {
     algorithm: string
 }
 
+type CurrentStateType  = 'normal' | 'compare' | 'swap' | 'sorted'
+
 export type ArrayType =  {
     value: number;
+    currentState: CurrentStateType;
 }
+
+export type CompareInstruction = {
+    value: [number, number]
+    key: 'compare';
+}
+export type SwapInstruction = {
+    value: [number, number]
+    key: 'swap';
+}
+export type SortedInstruction = {
+    value: [number]
+    key: 'sorted';
+}
+
+export type ResetInstruction = {
+    key: 'reset';
+}
+
+export type Instruction = CompareInstruction | SwapInstruction | SortedInstruction | ResetInstruction
