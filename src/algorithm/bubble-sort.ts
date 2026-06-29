@@ -1,6 +1,8 @@
-import type { ArrayType, Instruction } from "../../utils/types";
 
 // [64, 34, 25, 12, 22, 11, 90]
+
+import type { ArrayType, Instruction } from "../utils/types";
+
 //[699, 619, 606, 282]
 export function bubbleSort(arr:ArrayType[]){
     const finalInstructionsArray: Instruction[] = [];

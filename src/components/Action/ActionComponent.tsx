@@ -13,16 +13,30 @@ import { deepCloneCustom } from "../../utils/utils";
 export const ActionComponent = () => {
 
     const [array, setArray] = useState<ArrayType[]>([]);
-    const [generateArrayform, setGenerateArrayform] = useState<ArrayGenerationForm>({ arraySize: '5' });
-    const [visualizerform, setVisualizerform] = useState<VisualizerForm>({algorithm:'', speed:'1'});
+    const [generateArrayform, setGenerateArrayform] = useState<ArrayGenerationForm>({ arraySize: '8' });
+    const [visualizerform, setVisualizerform] = useState<VisualizerForm>({algorithm:'', speed:'4'});
     const currentInstructionsRef = useRef<number>(null);
-    const [pause, setPause] = useState(false);
+    const idRef = useRef<number>(null);
+    const resumeRef = useRef<any>(null);
+
+
+
+
        const actionMap = new Map<string, (instruction: Instruction) => void>([
         ['reset', reset],
         ['compare', (instruction) => compare(instruction as CompareInstruction)],
         ['swap', (instruction) => swap(instruction as SwapInstruction)],
         ['sorted', (instruction) => sorted(instruction as SortedInstruction)]
     ]);
+    // Sequential animations using async/await
+        const sleep = (ms:number) => new Promise<void>((resolve) => {
+              console.log("3. Creating promise", resolve);
+            resumeRef.current = resolve;
+            idRef.current = setTimeout(() => {
+                 console.log("4. Timeout resolved");
+                resolve();
+            }, ms);
+        });
 
 
     useEffect(() =>{
@@ -62,7 +76,6 @@ function startSorting(){
     if(visualizerform?.algorithm === options[0].value){
         instructions = bubbleSort(deepCloneCustom([...array]))
         // console.log('instructions>>>>',instructions);
-    
     }
     startAnimation(instructions)
 }
@@ -94,11 +107,26 @@ function sorted(instruction: SortedInstruction){
     const set = new Set(instruction?.value?.map((it) => it))
     setArray((prev) => prev?.map((it,index) => set.has(index) ? {...it, currentState:'sorted'}: it))
 }
-// Sequential animations using async/await
-const sleep = (ms:number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-// to do  - if else condition will become for larger cases so thnk something else
-async function startAnimation(instructions:Instruction[]){
- 
+
+function pauseAnimation(){
+     clearTimeout(idRef.current as number);
+}
+
+async function resumeAnimation(){
+    if(resumeRef.current) {
+        console.log("5. Resume clicked", resumeRef.current);
+        resumeRef.current();
+       console.log("6. After resolve()", resumeRef.current);
+        resumeRef.current = null;
+        console.log("7. After setting null", resumeRef.current);
+    }
+}
+
+function resetAnimation(){
+    
+}
+
+async function startAnimation(instructions:Instruction[]){ 
     if(instructions){
             for(let i = 0; i < instructions.length; i++){
                 try {
@@ -106,24 +134,11 @@ async function startAnimation(instructions:Instruction[]){
                      const func = actionMap.get(instructions[i].key);
                      func && func(instructions[i]);
                 } catch (error) {}
+                     console.log("1. Before await", resumeRef.current);
                     await sleep(Math.ceil(2000) / Number(visualizerform.speed));
-
+                    console.log("2. After await", resumeRef.current);
             }
     }
-}
-
-
-
-function pauseAnimation(){
-    setPause(true)
-}
-
-function resumeAnimation(){
-    
-}
-
-function resetAnimation(){
-    
 }
 
   return (
@@ -135,7 +150,7 @@ function resetAnimation(){
                         <InputField onChange={handleSizeChange} value={generateArrayform?.arraySize} id={"arraySize"} type="number" name="arraySize" placeholder="Enter the size of array"/>
                     </div>
                     <div className="flex flex-row justify-start p-6">
-                        <ButtonComponent label="Generate Array" onClick={generateRandomArray}/>
+                        <ButtonComponent label="Generate Random Array" onClick={generateRandomArray}/>
                     </div>
                 </form>
             </div>
@@ -153,14 +168,14 @@ function resetAnimation(){
                 </div>
                 <div className="flex flex-row justify-start">
                         <div className="flex flex-row justify-start p-6">
-                            <ButtonComponent label="Start" onClick={startSorting}/>
+                            <ButtonComponent disabled={!visualizerform.algorithm.length} label="Start" onClick={startSorting}/>
                         </div>
                         <div className="flex flex-row justify-start p-6">
-                            <ButtonComponent label="Pause" onClick={pauseAnimation}/>
+                            <ButtonComponent disabled={!visualizerform.algorithm.length} label="Pause" onClick={pauseAnimation}/>
                         </div><div className="flex flex-row justify-start p-6">
-                            <ButtonComponent label="Resume" onClick={resumeAnimation}/>
+                            <ButtonComponent disabled={!visualizerform.algorithm.length} label="Resume" onClick={resumeAnimation}/>
                         </div><div className="flex flex-row justify-start p-6">
-                            <ButtonComponent label="Reset" onClick={resetAnimation}/>
+                            <ButtonComponent disabled={!visualizerform.algorithm.length} label="Reset" onClick={resetAnimation}/>
                         </div>
                 </div>
             </form>
