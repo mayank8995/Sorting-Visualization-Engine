@@ -6,7 +6,7 @@ export function bubbleSort(arr:ArrayType[]){
 
     for(let i=0; i < arr.length - 1 ; i++){
         for(let j = 0; j < arr.length - i - 1; j++){
-            statistics.comparisons++;
+            statistics.comparisons = (statistics.comparisons ?? 0) + 1;
             finalInstructionsArray.push({key: 'compare', value:[j,j+1], message: `Comparing ${arr[j].value} and ${arr[j+1].value}`});
             if(arr[j].value > arr[j+1].value){
                  [arr[j].value, arr[j + 1].value] = [arr[j + 1].value, arr[j].value];

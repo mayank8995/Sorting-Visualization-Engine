@@ -1,7 +1,5 @@
 import ActionComponent from "./Action/ActionComponent";
 import Header from "./Header/HeaderComponent";
-import TimeComplexityInfo from "./TimeComplexityInfo/TimeComplexityInfoComponent";
-import VisualizationComponent from "./Visualization/VisualizationComponent";
 
 
 export const Root = () => {
