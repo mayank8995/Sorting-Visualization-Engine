@@ -1,25 +1,27 @@
 import React from "react";
-import VisualizationInfoComponent from "./VisualizationInfoComponent";
 import type { VisualizationProps } from "../../utils/types";
 
 
 /**How do you prevent very small values from disappearing?
 How do you keep bars proportional without knowing the largest value in advance? */
 export const VisualizationComponent = ({array}:VisualizationProps) => {
+  const maxValue = Math.max(...array.map((element) => element.value));
   return (
-        <div className='flex flex-col justify-evenly'>
-         <div className="flex flex-col mb-2">
+         <div className=" flex flex-row items-end h-87.5 max-w-362.5 overflow-x-auto w-full justify-center">
             {array?.map((element, index) => {
                 return <React.Fragment key={index}>
-                  {/* /**a software engineering principle :One concept → One piece of state.  */}
-        <div id={`${index}`} data-value={element?.value} className="flex flex-row items-center"><div style={{width: `${element?.value * 1.15}px`}} className={`items-center flex mb-2 h-5.5  ${element.currentState === 'normal' ? 'bg-linear-to-br from-pink-400 to-rose-500' : element.currentState === 'compare' ? 'bg-linear-to-br from-indigo-400 to-violet-500' : element.currentState === 'swap' ?   'bg-linear-to-br from-emerald-400 to-teal-500' : element.currentState === 'sorted' ? 'bg-linear-to-br from-amber-400 to-orange-500' : ''}`}></div><span className="text-xs">{element?.value}</span></div>
+          <div style={{height: `${(element?.value / (maxValue)) * 350}px`, width: `${(30/(array.length))}%`}} className={`relative transition-[height] duration-300 ease-in-out  text-xs items-center flex justify-end flex-col m-2 mb-0  
+          ${element.currentState === 'normal' ? 'bg-slate-500 ' : 
+          element.currentState === 'compare' ? 'bg-yellow-400 ' : element.currentState === 'swap' ?   'bg-red-500 '
+         : element.currentState === 'sorted' ? 'bg-emerald-500 ' : element.currentState === 'insert' ? 'bg-blue-500 ' : 
+         element.currentState === 'shift' ? 'bg-orange-500 ': element.currentState === 'divide' ? 'bg-purple-500 ' : 
+         element.currentState === 'copy' ? 'bg-cyan-500 ' : element.currentState === 'write' ? 'bg-indigo-500 ': element.currentState === 'currentMinimum' ? 'bg-pink-500 ' : 'bg-slate-500 '}`}>
+        {/* {array.length <=18 ? <span className={`absolute ${element.value <= 5 ? '-top-7.5': ''} pt-2 text-sm font-semibold hidden sm:flex`}>{element?.value}</span> : (array.length <=21 && array.length <=50 ) ? <span className="pt-2 text-xs hidden sm:flex"></span> : <></>} */}
+        <span className={`absolute ${element.value <= 5 ? '-top-7.5': ''} pt-2 text-sm font-semibold hidden sm:flex`}>{(array.length <=18 && (30/(array.length) > 1.8)) ? element?.value: ''}</span>
+          </div>
                 </React.Fragment>
             })}   
          </div>
-         <div className="flex flex-col p-4 mb-2">
-          <VisualizationInfoComponent />
-         </div>
-        </div>
   );
 };
 

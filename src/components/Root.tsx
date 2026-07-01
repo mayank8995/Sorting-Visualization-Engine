@@ -6,8 +6,8 @@ import VisualizationComponent from "./Visualization/VisualizationComponent";
 
 export const Root = () => {
   return (
-    <div className='flex flex-col p-6'>
-        <div className="p-2">
+    <div>
+        <div>
             <Header />
         </div>
         <div className="p-2">

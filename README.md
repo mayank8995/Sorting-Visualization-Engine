@@ -1,3 +1,4 @@
+One concept → One piece of state.
 /**
  * Highlight Bar 2
 ↓
