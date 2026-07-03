@@ -76,13 +76,14 @@ function handleAlgorithmChange(e:AlgorithmDropdownType){
 
 }
 
-function handleSizeChange(e: ChangeEvent<HTMLInputElement, HTMLInputElement>){
-    // console.log('size>>',e);
+function (e: ChangeEvent<HTMLInputElement, HTMLInputElement>){
+    console.log('size>>',e);
     setGenerateArrayform((prev) => ({...prev, arraySize:e.target.value}))
+    // generateRandomArray()
 }
 
 function handleSpeedChange(e: ChangeEvent<HTMLInputElement, HTMLInputElement>){
-    // console.log('speed>>',e.target.value);
+    console.log('speed>>',e.target.value);
     setVisualizerform((prev) => ({...prev, speed:e.target.value}))
 }
 
@@ -249,8 +250,9 @@ function resetAnimation(){
                 <form>
                     <div className="flex-1 flex flex-col justify-evenly  p-6">
                         <label htmlFor="arraySize" className="mb-1 pr-2">Array Size</label>
-                        <InputField onBlur={handleOnBlurArraySize} onChange={handleSizeChange} value={generateArrayform?.arraySize} id={"arraySize"} type="number" name="arraySize" placeholder="Enter the size of array"/>
-                    <div className="flex p-6">
+                        <InputField onBlur={handleOnBlurArraySize} onChange={} value={generateArrayform?.arraySize} id={"arraySize"} type="number" name="arraySize" placeholder="Enter the size of array"/>
+                        {/* <span>{generateArrayform.arraySize}</span> */}
+                    <div className="flex p-6 pl-0">
                         <ButtonComponent label="Generate Random Array" onClick={generateRandomArray}/>
                     </div>
                     </div>
@@ -259,14 +261,15 @@ function resetAnimation(){
             <div>
                 <form>
                     <div className="flex-1 flex flex-col justify-evenly ">
-                            <div className="flex flex-row justify-start p-6">
+                            <div className="flex flex-row items-center justify-start p-6 pb-0">
                                 <label htmlFor="algorithm" className="pr-2">Algorithm</label>
                                 <Dropdown  handleOnChange={handleAlgorithmChange} name="algorithm"/>
                             </div>
                         
-                            <div className="flex flex-row justify-start p-6">
+                            <div className="flex flex-row items-center justify-start p-6">
                                 <label htmlFor="Speed" className="mb-1 pr-2">Speed</label>
-                                <InputField min={"4"} onBlur={handleOnBlurSpeed} onChange={handleSpeedChange} value={visualizerform.speed} id={"Speed"} type="number" name="Speed" placeholder="Enter speed" step={visualizerform.speed}/>
+                                <InputField className={'rounded-none border-0'} min={"4"} onBlur={handleOnBlurSpeed} onChange={handleSpeedChange} value={visualizerform.speed} id={"Speed"} type="range" name="Speed" placeholder="Enter speed" />
+                                <span className="pl-2">{`${visualizerform.speed}x`}</span>
                             </div>
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4 gap-4">

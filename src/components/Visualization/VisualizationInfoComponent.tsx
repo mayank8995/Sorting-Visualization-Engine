@@ -5,7 +5,7 @@ import { options } from "../../utils/constant";
 export const VisualizationInfoComponent = ({comparisons,swaps,message, speed, total, progress, algorithm, shift, insert, divide, write, currentMinimum}:Statistics) => {
   return (
     <React.Fragment>
-    {((algorithm === options[0].value)) ? <div className='flex flex-col flex-1 justify-evenly mb-2'>
+    {((algorithm === options[0].value)) ? <div className='flex flex-col flex-1 justify-evenly'>
         <h1 className="text-lg font-semibold ">
          Statistics
         </h1>

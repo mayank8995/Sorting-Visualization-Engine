@@ -17,7 +17,7 @@ export const VisualizationComponent = ({array}:VisualizationProps) => {
          element.currentState === 'shift' ? 'bg-orange-500 ': element.currentState === 'divide' ? 'bg-purple-500 ' : 
          element.currentState === 'copy' ? 'bg-cyan-500 ' : element.currentState === 'write' ? 'bg-indigo-500 ': element.currentState === 'currentMinimum' ? 'bg-pink-500 ' : 'bg-slate-500 '}`}>
         {/* {array.length <=18 ? <span className={`absolute ${element.value <= 5 ? '-top-7.5': ''} pt-2 text-sm font-semibold hidden sm:flex`}>{element?.value}</span> : (array.length <=21 && array.length <=50 ) ? <span className="pt-2 text-xs hidden sm:flex"></span> : <></>} */}
-        <span className={`absolute ${element.value <= 5 ? '-top-7.5': ''} pt-2 text-sm font-semibold hidden sm:flex`}>{(array.length <=18 && (30/(array.length) > 1.8)) ? element?.value: ''}</span>
+        <span className={`absolute ${element.value <= 6 ? '-top-7.5': ''} pt-2 text-sm font-semibold hidden sm:flex`}>{(array.length <=18 && (30/(array.length) > 3)) ? element?.value: ''}</span>
           </div>
                 </React.Fragment>
             })}   
