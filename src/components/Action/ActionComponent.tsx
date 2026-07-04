@@ -76,7 +76,7 @@ function handleAlgorithmChange(e:AlgorithmDropdownType){
 
 }
 
-function (e: ChangeEvent<HTMLInputElement, HTMLInputElement>){
+function handleSizeChange(e: ChangeEvent<HTMLInputElement, HTMLInputElement>){
     console.log('size>>',e);
     setGenerateArrayform((prev) => ({...prev, arraySize:e.target.value}))
     // generateRandomArray()
@@ -250,7 +250,7 @@ function resetAnimation(){
                 <form>
                     <div className="flex-1 flex flex-col justify-evenly  p-6">
                         <label htmlFor="arraySize" className="mb-1 pr-2">Array Size</label>
-                        <InputField onBlur={handleOnBlurArraySize} onChange={} value={generateArrayform?.arraySize} id={"arraySize"} type="number" name="arraySize" placeholder="Enter the size of array"/>
+                        <InputField onBlur={handleOnBlurArraySize} onChange={handleSizeChange} value={generateArrayform?.arraySize} id={"arraySize"} type="number" name="arraySize" placeholder="Enter the size of array"/>
                         {/* <span>{generateArrayform.arraySize}</span> */}
                     <div className="flex p-6 pl-0">
                         <ButtonComponent label="Generate Random Array" onClick={generateRandomArray}/>
