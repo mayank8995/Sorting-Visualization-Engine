@@ -10,7 +10,7 @@ export function bubbleSort(arr:ArrayType[]){
             finalInstructionsArray.push({key: 'compare', value:[j,j+1], message: `Comparing ${arr[j].value} and ${arr[j+1].value}`});
             if(arr[j].value > arr[j+1].value){
                  [arr[j].value, arr[j + 1].value] = [arr[j + 1].value, arr[j].value];
-                finalInstructionsArray.push({key: 'swap', value:[j,j+1], message: `Swapping ${arr[j].value} and ${arr[j+1].value}`});
+                finalInstructionsArray.push({key: 'swap', value:[j,j+1], message: `Swapping ${arr[j].value} and ${arr[j+1].value}`, x:{a:arr[j].x, b: arr[j+1].x}});
                 statistics.swaps = (statistics.swaps ?? 0) + 1;
             }
         }

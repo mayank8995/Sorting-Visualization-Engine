@@ -12,17 +12,17 @@ export function selectionSort(arr: ArrayType[]) {
 
         for (let j = i + 1; j < n; j++) {
             if (arr[j].value < arr[min_idx].value) {
+                finalInstructionsArray.push({key: 'compare', value:[min_idx,j], message: `Comparing ${arr[min_idx].value} and ${arr[j].value}`});
+                statistics.comparisons = (statistics.comparisons ?? 0) + 1;
                 min_idx = j;
                 finalInstructionsArray.push({key: 'currentMinimum', value:[min_idx], message: `This is the current minimum value ${arr[min_idx].value}`});
                 statistics.currentMinimum = (statistics.currentMinimum ?? 0) + 1;
-                finalInstructionsArray.push({key: 'compare', value:[min_idx,j], message: `Comparing ${arr[min_idx].value} and ${arr[j].value}`});
-                statistics.comparisons = (statistics.comparisons ?? 0) + 1;
             }
         }
      
           if (min_idx !== i) {
                 [arr[i].value, arr[min_idx].value] = [arr[min_idx].value, arr[i].value];
-                finalInstructionsArray.push({key: 'swap', value:[i,min_idx], message: `Swapping ${arr[i].value} and ${arr[min_idx].value}`});
+                finalInstructionsArray.push({key: 'swap', value:[i,min_idx], message: `Swapping ${arr[i].value} and ${arr[min_idx].value}`,  x:{a:arr[i].x, b: arr[min_idx].x}});
                 statistics.swaps = (statistics.swaps ?? 0) + 1;
             }
                 finalInstructionsArray.push({key: 'sorted', value:[i], message: `Sorted ${arr[i].value}`})

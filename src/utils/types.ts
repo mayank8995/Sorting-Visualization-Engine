@@ -32,11 +32,20 @@ export type DropdownProps = {
  value?: string;
  handleOnChange: (e:any) => void;
 }
+export type MovingValue = {
+ startx?:number;
+ x?:number;
+ endx?:number; 
+ value:number;
+ visible?: boolean;
+}
 
 export type VisualizationProps = {
     array: ArrayType[];
     handleAnimationEnd?: (e:any) => void;
     ref?:any;
+    movingValue:MovingValue;
+    speed?: number;
 }
 
 export type ArrayGenerationForm =  {
@@ -54,63 +63,78 @@ export type ArrayType =  {
     id: number;
     value: number;
     currentState: CurrentStateType;
+    startX?: number;
     x: number;
+    endX?: number;
     zIndex: number;
+    display?:boolean
 }
 
 export type CompareInstruction = {
     value: [number, number]
     key: 'compare';
     message?: string;
-    currentArrayValue?: any
+    currentValue?: number;
+    x?:{a:number,b:number}
 }
 export type SwapInstruction = {
     value: [number, number]
     key: 'swap';
         message?: string;
+         currentValue?: number;
+    x?:{a:number,b:number}
 }
 export type SortedInstruction = {
     value: [number]
     key: 'sorted';
     message?: string;
+     currentValue?: number;
+    x?:{a:number,b:number}
 }
 export type InsertInstruction = {
     value: [number]
     key: 'insert';
     message?: string;
-    currentArrayValue?: any
+     currentValue?: number;
+    x?:{a:number,b:number}
 }
 export type ShiftInstruction = {
     value: [number,number]
     key: 'shift';
     message?: string;
-    currentArrayValue?: any
+    previousValue?: number;
+    currentValue?: number;
+    x?:{a:number,b:number}
 }
 
 export type DivideInstruction = {
     value: [number,number, number,number]
     key: 'divide';
     message?: string;
-    currentArrayValue?: any
+     currentValue?: number;
+    x?:{a:number,b:number}
 }
 export type WriteInstruction = {
     value: [number,number]
     key: 'write';
     message?: string;
-    currentArrayValue?: any
+     currentValue?: number;
+    x?:{a:number,b:number}
 }
 export type CopyInstruction = {
     value: [number,number]
     key: 'copy';
     message?: string;
-    currentArrayValue?: any
+     currentValue?: number;
+    x?:{a:number,b:number}
 }
 
 export type CurrentMinimumInstruction = {
     value: [number]
     key: 'currentMinimum';
     message?: string;
-    currentArrayValue?: any
+     currentValue?: number;
+    x?:{a:number,b:number}
 }
 
 export type ResetInstruction = {

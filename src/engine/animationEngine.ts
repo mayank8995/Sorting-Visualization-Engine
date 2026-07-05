@@ -91,4 +91,12 @@ resume() {
   setSpeed(speed: number) {
     this.speed = speed;
   }
+
+  getSpeed(){
+    return this.speed;
+  }
+
+  getState(){
+    return this.state;
+  }
 }
