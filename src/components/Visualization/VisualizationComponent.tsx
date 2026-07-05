@@ -1,16 +1,19 @@
 import React from "react";
 import type { VisualizationProps } from "../../utils/types";
+import { BAR_WIDTH } from "../../utils/constant";
 
 
 /**How do you prevent very small values from disappearing?
 How do you keep bars proportional without knowing the largest value in advance? */
-export const VisualizationComponent = ({array}:VisualizationProps) => {
+export const VisualizationComponent = ({array,handleAnimationEnd, ref}:VisualizationProps) => {
   const maxValue = Math.max(...array.map((element) => element.value));
+  // console.log(array)
   return (
-         <div className=" flex flex-row items-end h-87.5 max-w-362.5 overflow-x-auto w-full justify-center">
+         <div ref={ref} className="relative h-87.5 max-w-362.5 overflow-x-auto w-full justify-center">
             {array?.map((element, index) => {
                 return <React.Fragment key={index}>
-          <div style={{height: `${(element?.value / (maxValue)) * 350}px`, width: `${(30/(array.length))}%`}} className={`relative transition-[height] duration-300 ease-in-out  text-xs items-center flex justify-end flex-col m-2 mb-0  
+          <div onTransitionEnd={handleAnimationEnd} style={{ zIndex: `${element.zIndex}`,transform: `translateX(${element.x}px)`, height: `${(element?.value / (maxValue)) * 350}px`, width: `${Number(((BAR_WIDTH * 10)/(array.length)))}px`}} 
+          className={`absolute bottom-0 transition-transform duration-300 ease-in-out text-xs
           ${element.currentState === 'normal' ? 'bg-slate-500 ' : 
           element.currentState === 'compare' ? 'bg-yellow-400 ' : element.currentState === 'swap' ?   'bg-red-500 '
          : element.currentState === 'sorted' ? 'bg-emerald-500 ' : element.currentState === 'insert' ? 'bg-blue-500 ' : 

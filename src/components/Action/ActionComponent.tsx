@@ -4,7 +4,7 @@ import Dropdown from "../Dropdown/DropdownComponent";
 import InputField from "../InputField/InputFieldComponent";
 import VisualizationComponent from "../Visualization/VisualizationComponent";
 import type { AlgorithmDropdownType, ArrayGenerationForm, ArrayType, CompareInstruction, CurrentMinimumInstruction, DivideInstruction, FinalSortingResponse, InsertInstruction, Instruction, ShiftInstruction, SortedInstruction, Statistics, SwapInstruction, VisualizerForm, WriteInstruction } from "../../utils/types";
-import { options } from "../../utils/constant";
+import { BAR_WIDTH, options } from "../../utils/constant";
 import { deepCloneCustom } from "../../utils/utils";
 import { bubbleSort } from "../../algorithm/bubble-sort";
 import { AnimationEngine } from "../../engine/animationEngine";
@@ -36,7 +36,7 @@ export const ActionComponent = () => {
     algorithm: visualizerform?.algorithm
 });
 
-
+       const containerRef = useRef<HTMLDivElement>(null);
 
        const actionMap = new Map<string, (instruction: Instruction) => void>([
         ['reset', reset],
@@ -59,14 +59,18 @@ export const ActionComponent = () => {
 
 function generateRandomArray(){
     const arr: ArrayType[] = [];
-    const normalArr: number[] = [] ;
-    const maxFloored = Math.floor(200 / Number(generateArrayform?.arraySize)) * Number(generateArrayform?.arraySize);
-    for(let i = 0; i < Number(generateArrayform?.arraySize); i++){
-        arr.push({value:Math.floor(Math.random() * (maxFloored - 1) + 1), currentState:'normal'})
-        normalArr.push(Math.floor(Math.random() * (maxFloored - 1) + 1))
+    const  containerWidth = containerRef.current?.clientWidth;
+    console.log("containerWidth>>>",containerWidth)
+    const size = Number(generateArrayform?.arraySize);
+    const maxFloored = Math.floor(200 / size) * size;
+    const barWidth = ((BAR_WIDTH * 10)/size);
+    const totalBarsWidth = size * (barWidth + 16);
+    const offset = ((containerWidth || 0) - totalBarsWidth) / 2;
+    for(let i = 0; i < size; i++){
+        arr.push({id:i,x: offset + (Number(barWidth + 16) * i),value:Math.floor(Math.random() * (maxFloored - 1) + 1), currentState:'normal',zIndex:1})
     }
     setArray(arr);
-    // console.log(arr,"<<<<FSDSDS>>>")
+    console.log(arr,"<<<<FSDSDS>>>")
 }
 
 function handleAlgorithmChange(e:AlgorithmDropdownType){
@@ -101,6 +105,12 @@ function handleOnBlurArraySize(e:ChangeEvent<HTMLInputElement, HTMLInputElement>
 }
 
 function startSorting(){
+    // //temp code
+    // setArray((prev) => prev?.map((it,index) => index === 2 ? {...it, x: Number(Number(it.x) + 120)}: (index === 4) ? {...it, x: Number(Number(it.x) - 120)} : it ))
+
+
+    // //
+    // return;
     let response: FinalSortingResponse = {} as FinalSortingResponse;
     if(visualizerform?.algorithm === options[0].value){
         response = bubbleSort(deepCloneCustom([...array]))
@@ -156,8 +166,37 @@ function compare(instruction: CompareInstruction){
 
 function swap(instruction: SwapInstruction){
     const set = new Set(instruction?.value?.map((it) => it))
-    setArray((prev) => prev?.map((it,index) => set.has(index) ? {...it, currentState:'swap'}: it))
-    performSwap(instruction)
+    setArray((prev) => prev?.map((it,index) => set.has(index) ? {...it, currentState:'swap',}: it))
+    // setArray((prev) => prev?.map((it,index) => (set.has(index) && index === instruction?.value?.[0]) ? {...it, currentState:'swap', x: `+${(instruction?.value?.[1] - instruction?.value?.[0]) * (((BAR_WIDTH*10)/Number(generateArrayform?.arraySize)) + 16)}` }:  (set.has(index) && index === instruction?.value?.[1]) ? {...it, currentState:'swap',x: `-${(instruction?.value?.[1] - instruction?.value?.[0]) * (((BAR_WIDTH*10)/Number(generateArrayform?.arraySize)) + 16)}`} : it))
+    // setArray((prev) => prev?.map((it,index) => (set.has(index) && index === instruction?.value?.[0]) ? {...it, currentState:'swap', x: `${Number(Number(it.x) + Number((instruction?.value?.[1] - instruction?.value?.[0]) * (((BAR_WIDTH*10)/Number(generateArrayform?.arraySize)) )+16))}` }:  (set.has(index) && index === instruction?.value?.[1]) ? {...it, currentState:'swap',x: `${Number(Number(it.x) - Number((instruction?.value?.[0] - instruction?.value?.[1]) * ((BAR_WIDTH*10)/Number(generateArrayform?.arraySize))) + 16)}`} : it))
+    // setArray((prev) => {
+    //     return prev?.map((it,index) => {
+    //         if(set.has(index) && (index === instruction?.value?.[0])){
+    //             let xDistance = 16 + Number(it.x) +  Number(((instruction?.value?.[0] - instruction?.value?.[1]) * ((BAR_WIDTH*10)/Number(generateArrayform?.arraySize))))
+    //             return {
+    //                 ...it,
+    //                 currentState: 'swap',
+    //                 x: xDistance
+    //             }
+    //         }else if(set.has(index) && (index === instruction?.value?.[1])){
+    //             let xDistance = 16 + Number(it.x) +  Number(((instruction?.value?.[1] - instruction?.value?.[0]) * ((BAR_WIDTH*10)/Number(generateArrayform?.arraySize))))
+    //             return {
+    //                 ...it,
+    //                 currentState: 'swap',
+    //                 x: xDistance
+    //             }
+    //         }
+    //         return it;
+    //     })
+    // })
+    // Number(it.x + ((instruction?.value?.[1] - instruction?.value?.[0]) * ((BAR_WIDTH*10)/Number(generateArrayform?.arraySize) )))
+    // setTimeout(() => {
+    // if(animationRef && (animationRef.current === true)){
+        console.log("DFDSFSDFSDFDSFS")
+        performSwap(instruction)
+    // }
+    
+    // }, 300);
 }
 
 function sorted(instruction: SortedInstruction){
@@ -198,6 +237,7 @@ function executeInstruction(instruction: Instruction) {
         setStatistics((prev) => ({...prev,comparisons:(prev?.comparisons as number) + 1}));
     }else if(instruction.key === 'swap'){
          setStatistics((prev) => ({...prev,swaps:(prev?.swaps as number) + 1}));
+         
     }else if(instruction.key === 'insert'){
          setStatistics((prev) => ({...prev,insert:(prev?.insert as number) + 1}));
     }else if(instruction.key === 'shift'){
@@ -240,10 +280,13 @@ function resetAnimation(){
     generateRandomArray(); // or reset to original array created before sorting
 }
 
+function handleAnimationEnd(e:any){
+    console.log("animation end",e)
+}
 
   return (
     <div className='flex flex-col items-center'>
-        <VisualizationComponent key={array?.length} array={array || []} />
+        <VisualizationComponent ref={containerRef} handleAnimationEnd={handleAnimationEnd} key={array?.length} array={array || []} />
         <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 p-4 pt-0">
             
             <div>

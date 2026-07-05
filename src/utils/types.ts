@@ -35,6 +35,8 @@ export type DropdownProps = {
 
 export type VisualizationProps = {
     array: ArrayType[];
+    handleAnimationEnd?: (e:any) => void;
+    ref?:any;
 }
 
 export type ArrayGenerationForm =  {
@@ -49,8 +51,11 @@ export interface VisualizerForm {
 export type CurrentStateType  = 'normal' | 'compare' | 'swap' | 'sorted' | 'insert' | 'shift' | 'write' | 'copy' | 'divide' | 'currentMinimum'
 
 export type ArrayType =  {
+    id: number;
     value: number;
     currentState: CurrentStateType;
+    x: number;
+    zIndex: number;
 }
 
 export type CompareInstruction = {

@@ -8,3 +8,5 @@ export const options:AlgorithmDropdownType[] = [
   { value: 'merge', label: 'Merge Sort' },
   // { value: 'quick', label: 'Quick Sort' }
 ]
+
+export const BAR_WIDTH = 30;
