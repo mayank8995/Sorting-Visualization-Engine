@@ -7,22 +7,17 @@ export class AnimationEngine {
   private currentInstructionIndex = 0;
   private state: EngineState = "idle";
   private speed = 2;
-  private timerId: number | null = null;
 
   constructor(
-    private executeInstruction: (instruction: Instruction) => void
+    private executeInstruction: (instruction: Instruction) => Promise<void>
   ) {}
 
   loadInstructions(instructions: Instruction[]) {
-    if (this.timerId !== null) {
-      clearTimeout(this.timerId);
-    }
 
     this.instructions = instructions;
     console.log("this.instructions>>>",this.instructions)
     this.currentInstructionIndex = 0;
     this.state = "idle";
-    this.timerId = null;
   }
 
   start() {
@@ -33,7 +28,7 @@ export class AnimationEngine {
     this.play();
   }
 
-  private play() {
+  private async play() {
     if (this.state !== "running") return;
 
     if (this.currentInstructionIndex >= this.instructions.length) {
@@ -42,13 +37,14 @@ export class AnimationEngine {
     }
 
     const instruction = this.instructions[this.currentInstructionIndex];
-    this.executeInstruction(instruction);
+    await this.executeInstruction(instruction);
 
+    if (this.state !== "running") return;
+    
     this.currentInstructionIndex++;
+    this.play();
 
-    this.timerId = window.setTimeout(() => {
-        this.play();
-    }, Math.ceil(2000 / this.speed));
+    
 }
 
         getProgess(){
@@ -63,11 +59,6 @@ pause() {
     if (this.state !== "running") return;
 
     this.state = "paused";
-
-    if (this.timerId !== null) {
-        clearTimeout(this.timerId);
-        this.timerId = null;
-    }
 }
 
 resume() {
@@ -79,10 +70,7 @@ resume() {
 }
 
   reset() {
-    if (this.timerId !== null) {
-        clearTimeout(this.timerId);
-        this.timerId = null;
-    }
+
 
     this.currentInstructionIndex = 0;
     this.state = "idle";
@@ -90,5 +78,17 @@ resume() {
 
   setSpeed(speed: number) {
     this.speed = speed;
+  }
+
+  getSpeed(){
+    return this.speed;
+  }
+
+  getState(){
+    return this.state;
+  }
+
+  getAnimationtimeOut(){
+    return Math.ceil(1200/this.speed)
   }
 }
