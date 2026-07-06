@@ -321,10 +321,10 @@ function resetAnimation(){
     generateRandomArray(); // or reset to original array created before sorting
 }
 
-function handleFloatingAnimationEnd(){
+function handleFloatingAnimationEnd(e:TransitionEvent){
     const instruction = animationContextRef.current?.instruction;
     if (!instruction) return;
-
+if(e.propertyName === 'transform'){
     if(instruction.key === 'shift'){
         const set = new Set(instruction!?.value?.map((it:any) => it))
             setArray((prev) => prev?.map((it,index) => set.has(index) ? {...it, currentState:'shift', display:true}: it))
@@ -338,15 +338,19 @@ function handleFloatingAnimationEnd(){
         animationContextRef?.current?.resolve();
         animationContextRef.current = null;
 }
+}
 
 
-function handleSwapAnimationEnd(){
+function handleSwapAnimationEnd(e:TransitionEvent){
     const instruction = animationContextRef.current?.instruction;
     if (!instruction) return;
-    if(instruction.key === 'swap') performSwap(instruction!);
-        
-    animationContextRef?.current?.resolve();    
-    animationContextRef.current = null;
+    if(e.propertyName === 'transform'){
+
+        if(instruction.key === 'swap') performSwap(instruction!);
+            
+        animationContextRef?.current?.resolve();    
+        animationContextRef.current = null;
+    }
 }
 
 function getAnimationDuration(speed: number){
