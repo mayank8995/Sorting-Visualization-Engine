@@ -1,23 +1,8 @@
 One concept → One piece of state.
-/**
- * Highlight Bar 2
-↓
-Wait
-↓
-Normal
-↓
-Wait
-↓
-Highlight Bar 5
-↓
-Wait
-↓
-Normal
- */
 
-/** Architecture
+/** Architecture **/
 
-**** Sorting algorithm
+Sorting algorithm
     ↓
 Generate Instructions
     ↓
@@ -26,10 +11,10 @@ Return Instruction List
 Animation Player
     ↓
 React UI
- */
-
-Event-driven architecture
+ 
+Instruction-driven architecture
 Separation of concerns
 Immutable state updates
-Replayable instructions
 Instruction pipeline
+
+https://sorting-animation-visualizer.netlify.app/
