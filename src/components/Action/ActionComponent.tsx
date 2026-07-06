@@ -79,7 +79,7 @@ function generateRandomArray(){
 function handleAlgorithmChange(e:AlgorithmDropdownType){
     setVisualizerform((prev) => ({...prev, algorithm:e.value}))
     setStatistics((prev) => ({...prev, algorithm: e.value }))
-
+    resetAnimation();
 }
 
 function handleSizeChange(e: ChangeEvent<HTMLInputElement, HTMLInputElement>){
