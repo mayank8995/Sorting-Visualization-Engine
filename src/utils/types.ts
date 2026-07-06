@@ -42,10 +42,11 @@ export type MovingValue = {
 
 export type VisualizationProps = {
     array: ArrayType[];
-    handleAnimationEnd?: (e:any) => void;
+    handleFloatingAnimationEnd?: (e:any) => void;
+    handleSwapAnimationEnd?: (e:any) => void;
     ref?:any;
     movingValue:MovingValue;
-    speed?: number;
+    duration?: number;
 }
 
 export type ArrayGenerationForm =  {
@@ -118,7 +119,8 @@ export type WriteInstruction = {
     value: [number,number]
     key: 'write';
     message?: string;
-     currentValue?: number;
+    previousValue?: number;
+    currentValue?: number;
     x?:{a:number,b:number}
 }
 export type CopyInstruction = {

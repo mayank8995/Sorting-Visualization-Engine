@@ -11,19 +11,15 @@ export function createResumePauseController(){
                 promise = new Promise<void>((resolve) => {
                         resolveResume = resolve;
                         idx = setTimeout(resolve, ms);
-                         console.log("idx>>> inside setitmeout",idx)
                 })
-                console.log("idx>>> outside setitmeout",idx)
                 return promise
            },
 
            pause:() => {
-                console.log("idx>>> clearing",idx)
                 clearTimeout(idx)
            },
 
            resume: async () =>{
-                console.log("resolveResume>>>>",resolveResume)
                 if(resolveResume){
                   resolveResume();
                   promise = null;

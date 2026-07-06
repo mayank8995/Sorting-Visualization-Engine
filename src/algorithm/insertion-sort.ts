@@ -24,7 +24,6 @@ export function insertionSort(arr: ArrayType[]) {
         finalInstructionsArray.push({key: 'insert', value:[j+1], message: `Inserting ${key} to ${arr[j + 1].value}`, currentValue:key});
         arr[j + 1].value = key;
     }
-    // console.log("sorted array>>>",arr)
     for (let i = 0; i < arr.length; i++){
         finalInstructionsArray.push({key: 'sorted', value:[i], message: `Sorted ${arr[i].value}`});
     }
