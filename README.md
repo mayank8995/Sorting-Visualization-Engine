@@ -198,12 +198,6 @@ This project explores:
 - Reusable architecture
 - Asynchronous animation handling
 
----
-
-## 📸 Screenshots
-
-<img width="1920" height="874" alt="Screenshot 2026-07-06 153117" src="https://github.com/user-attachments/assets/382447d7-068d-4cb4-ad83-2abbf4a0b105" />
-
 ## 📄 License
 
 MIT
