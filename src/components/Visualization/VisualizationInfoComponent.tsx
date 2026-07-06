@@ -52,7 +52,7 @@ export const VisualizationInfoComponent = ({comparisons,swaps,message, speed, to
         </h1>
         <div>
         <span className="text-sm ">
-        Current Minimum: {currentMinimum}
+        Current Minimum(count): {currentMinimum}
         </span>
         </div>
         <div>
