@@ -17,7 +17,7 @@ export function insertionSort(arr: ArrayType[]) {
             finalInstructionsArray.push({key: 'compare', value:[j,i], message: `Comparing ${arr[j].value} and ${key}`, });
             arr[j + 1].value = arr[j].value;
             statistics.shift = (statistics.shift || 0) + 1;
-            finalInstructionsArray.push({key: 'shift', value:[j,j+1], message: `Shifting ${arr[j].value} to ${arr[j+1].value}`, previousValue:arr[j].value, currentValue:arr[j+1].value, x:{a:arr[j].x, b:arr[j+1].x}});
+            finalInstructionsArray.push({key: 'shift', value:[j,j+1], message: `Shifting ${arr[j].value}`, previousValue:arr[j].value, currentValue:arr[j+1].value, x:{a:arr[j].x, b:arr[j+1].x}});
             j = j - 1;
         }
         statistics.insert = (statistics.insert || 0) + 1;
