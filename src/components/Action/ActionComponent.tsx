@@ -369,7 +369,7 @@ function getAnimationDuration(speed: number){
                         <InputField max={40} onBlur={handleOnBlurArraySize} onChange={handleSizeChange} value={generateArrayform?.arraySize} id={"arraySize"} type="number" name="arraySize" placeholder="Enter the size of array"/>
                         {/* <span>{generateArrayform.arraySize}</span> */}
                     <div className="flex p-6 pl-0">
-                        <ButtonComponent disabled={engineRef.current?.getState() === 'running'} label="Generate Random Array" onClick={generateRandomArray}/>
+                        <ButtonComponent disabled={(engineRef.current?.getState() === 'running' || engineRef.current?.getState() === 'paused')} label="Generate Random Array" onClick={generateRandomArray}/>
                     </div>
                     </div>
                 </form>
@@ -390,7 +390,7 @@ function getAnimationDuration(speed: number){
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4 gap-4">
                             {/* <div className="flex"> */}
-                                <ButtonComponent disabled={!visualizerform.algorithm.length || engineRef.current?.getState() === 'running'} label="Start" onClick={startSorting}/>
+                                <ButtonComponent disabled={!visualizerform.algorithm.length || (engineRef.current?.getState() === 'running' || engineRef.current?.getState() === 'paused')} label="Start" onClick={startSorting}/>
                             {/* </div> */}
                             {/* <div className="flex"> */}
                                 <ButtonComponent disabled={!visualizerform.algorithm.length} label="Pause" onClick={pauseAnimation}/>
