@@ -301,21 +301,22 @@ async function resumeAnimation(){
 
 function resetAnimation(){
     engineRef.current?.reset();
-    setStatistics({
-    comparisons: 0,
-    swaps: 0,
-    message:"",
-    speed: `${visualizerform?.speed}x`,
-    progress: "0%",
-    total: 0,
-    insert:0,
-    shift:0,
-    divide:0,
-    write:0,
-    currentMinimum:0,
-    copy:0,
-    algorithm: visualizerform?.algorithm
+    setStatistics((prev) =>( {
+        ...prev,
+        comparisons: 0,
+        swaps: 0,
+        message:"",
+        speed: `${visualizerform?.speed}x`,
+        progress: "0%",
+        total: 0,
+        insert:0,
+        shift:0,
+        divide:0,
+        write:0,
+        currentMinimum:0,
+        copy:0,
 })
+    )
     animationContextRef.current = null;
     generateRandomArray(); // or reset to original array created before sorting
 }

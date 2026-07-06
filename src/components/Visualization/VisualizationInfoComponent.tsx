@@ -11,12 +11,12 @@ export const VisualizationInfoComponent = ({comparisons,swaps,message, speed, to
         </h1>
         <div>
         <span className="text-sm ">
-        Comparisons: {comparisons}
+        Comparisons(count): {comparisons}
         </span>
         </div>
         <div>      
       <span className="text-sm ">
-        Swaps: {swaps}
+        Swaps(count): {swaps}
       </span>
         </div>
       <div>      
@@ -57,12 +57,12 @@ export const VisualizationInfoComponent = ({comparisons,swaps,message, speed, to
         </div>
         <div>
         <span className="text-sm ">
-        Comparisons: {comparisons}
+        Comparisons(count): {comparisons}
         </span>
         </div>
         <div>      
       <span className="text-sm ">
-        Swaps: {swaps}
+        Swaps(count): {swaps}
       </span>
         </div>
       <div>      
@@ -99,17 +99,17 @@ export const VisualizationInfoComponent = ({comparisons,swaps,message, speed, to
         </h1>
         <div>
         <span className="text-sm ">
-        Comparisons: {comparisons}
+        Comparisons(count): {comparisons}
         </span>
         </div>
         <div>      
       <span className="text-sm ">
-        Insertion: {insert}
+        Insertion(count): {insert}
       </span>
         </div>
         <div>      
       <span className="text-sm ">
-        Shifting: {shift}
+        Shifting(count): {shift}
       </span>
         </div>
       <div>      
@@ -150,12 +150,12 @@ export const VisualizationInfoComponent = ({comparisons,swaps,message, speed, to
         </div> */}
         <div>      
       <span className="text-sm ">
-        Dividing: {divide}
+        Dividing(count): {divide}
       </span>
         </div>
         <div>      
       <span className="text-sm ">
-        Writing: {write}
+        Writing(count): {write}
       </span>
         </div>
       <div>      
