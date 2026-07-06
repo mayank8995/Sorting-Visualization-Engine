@@ -320,7 +320,7 @@ function resetAnimation(){
     generateRandomArray(); // or reset to original array created before sorting
 }
 
-function handleFloatingAnimationEnd(e:any){
+function handleFloatingAnimationEnd(){
     const instruction = animationContextRef.current?.instruction;
     if (!instruction) return;
 
@@ -339,7 +339,7 @@ function handleFloatingAnimationEnd(e:any){
 }
 
 
-function handleSwapAnimationEnd(e:any){
+function handleSwapAnimationEnd(){
     const instruction = animationContextRef.current?.instruction;
     if (!instruction) return;
     if(instruction.key === 'swap') performSwap(instruction!);
