@@ -143,11 +143,11 @@ export const VisualizationInfoComponent = ({comparisons,swaps,message, speed, to
         <h1 className="text-lg font-semibold">
          Statistics
         </h1>
-        {/* <div>
+        <div>
         <span className="text-sm ">
-        Comparisons: {comparisons}
+        Comparisons(count): {comparisons}
         </span>
-        </div> */}
+        </div>
         <div>      
       <span className="text-sm ">
         Dividing(count): {divide}
