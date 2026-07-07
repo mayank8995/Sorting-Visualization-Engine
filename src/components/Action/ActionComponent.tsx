@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import ButtonComponent from "../Button/ButtonComponent";
 import Dropdown from "../Dropdown/DropdownComponent";
 import InputField from "../InputField/InputFieldComponent";
 import VisualizationComponent from "../Visualization/VisualizationComponent";
-import type { AlgorithmDropdownType, ArrayGenerationForm, ArrayType, CompareInstruction, CurrentMinimumInstruction, DivideInstruction, FinalSortingResponse, InsertInstruction, Instruction, MovingValue, ShiftInstruction, SortedInstruction, Statistics, SwapInstruction, VisualizerForm, WriteInstruction } from "../../utils/types";
+import {  type AlgorithmDropdownType, type ArrayGenerationForm, type ArrayType, type CompareInstruction, type CurrentMinimumInstruction, type DivideInstruction, type EngineState, type FinalSortingResponse, type InsertInstruction, type Instruction, type MovingValue, type ShiftInstruction, type SortedInstruction, type Statistics, type SwapInstruction, type VisualizerForm, type WriteInstruction } from "../../utils/types";
 import { BAR_WIDTH, options } from "../../utils/constant";
 import { deepCloneCustom } from "../../utils/utils";
 import { bubbleSort } from "../../algorithm/bubble-sort";
@@ -12,6 +12,8 @@ import VisualizationInfoComponent from "../Visualization/VisualizationInfoCompon
 import { selectionSort } from "../../algorithm/selection-sort";
 import { insertionSort } from "../../algorithm/insertion-sort";
 import { mergeSort } from "../../algorithm/merge-sort";
+import TimeComplexityInfo from "../TimeComplexityInfo/TimeComplexityInfoComponent";
+import { algorithmMetadata } from "../../utils/algorithmMetadata";
 
 
 export const ActionComponent = () => {
@@ -41,6 +43,7 @@ export const ActionComponent = () => {
     //    const currentInstructionRef  = useRef<any>(null);
        const animationContextRef  = useRef<any>(null);
        const duration = getAnimationDuration(Number(visualizerform.speed));
+       const [engineState, setEngineState] = useState<EngineState>('idle');
 
 
        const actionMap = new Map<string, (instruction: Instruction) => Promise<void>>([
@@ -59,7 +62,7 @@ export const ActionComponent = () => {
 
     useEffect(() =>{
         generateRandomArray();
-        engineRef.current = new AnimationEngine(executeInstruction);
+        engineRef.current = new AnimationEngine(executeInstruction,setEngineState);
     },[])
 
 function generateRandomArray(){
@@ -79,7 +82,7 @@ function generateRandomArray(){
 function handleAlgorithmChange(e:AlgorithmDropdownType){
     setVisualizerform((prev) => ({...prev, algorithm:e.value}))
     setStatistics((prev) => ({...prev, algorithm: e.value }))
-    resetAnimation();
+    resetAndGenerateNewArray();
 }
 
 function handleSizeChange(e: ChangeEvent<HTMLInputElement, HTMLInputElement>){
@@ -90,14 +93,6 @@ function handleSpeedChange(e: ChangeEvent<HTMLInputElement, HTMLInputElement>){
     setVisualizerform((prev) => ({...prev, speed:e.target.value}))
     engineRef?.current?.setSpeed(Number(e.target.value))
 }
-
-// function handleOnBlurSpeed(e:ChangeEvent<HTMLInputElement, HTMLInputElement>){
-//     if(Number(e.target.value) < 2) setVisualizerform((prev) => ({...prev, speed:"2"}))
-//     else{
-// setStatistics((prev) => ({...prev,speed:`${e.target.value}x`}));
-//     engineRef?.current?.setSpeed(Number(e.target.value))
-//         }
-// }
 
 function handleOnBlurArraySize(e:ChangeEvent<HTMLInputElement, HTMLInputElement>){
     if(Number(e.target.value) < 5) setGenerateArrayform((prev) => ({...prev, arraySize:"5"}))
@@ -291,15 +286,19 @@ async function executeInstruction(instruction: Instruction): Promise<void> {
     }   
 }
 
+
 function pauseAnimation(){
+    console.log("here in pause",engineRef.current )
     engineRef.current?.pause();
+    // setEngineState(engineRef.current?.getState() as string)
 }
 
 async function resumeAnimation(){
     engineRef.current?.resume();
+    // setEngineState(engineRef.current?.getState() as string)
 }
 
-function resetAnimation(){
+function resetAndGenerateNewArray(){
     engineRef.current?.reset();
     setStatistics((prev) =>( {
         ...prev,
@@ -318,6 +317,7 @@ function resetAnimation(){
 })
     )
     animationContextRef.current = null;
+    // setEngineState(engineRef.current?.getState() as string)
     generateRandomArray(); // or reset to original array created before sorting
 }
 
@@ -358,58 +358,56 @@ function getAnimationDuration(speed: number){
 }
 
   return (
-    <div className='flex flex-col items-center'>
-        <VisualizationComponent ref={containerRef} handleFloatingAnimationEnd={handleFloatingAnimationEnd} handleSwapAnimationEnd={handleSwapAnimationEnd} key={array?.length} array={array || []} movingValue={movingValue} duration={duration}/>
-        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 p-4 pt-0">
-            
-            <div>
-                <form>
+    <div className='flex flex-col items-center max-w-6xl mx-auto px-6 py-8 gap-8'>
+            <VisualizationComponent ref={containerRef} handleFloatingAnimationEnd={handleFloatingAnimationEnd} handleSwapAnimationEnd={handleSwapAnimationEnd} key={array?.length} array={array || []} movingValue={movingValue} duration={duration}/>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="flex flex-col gap-4 sm:gap-6">
+                <form className="w-full">
                     <div className="flex-1 flex flex-col justify-evenly  p-6">
-                        <label htmlFor="arraySize" className="mb-1 pr-2">Array Size</label>
+                        <label htmlFor="arraySize" className="block text-sm font-medium text-gray-700 mb-1.5">Array Size</label>
                         <InputField max={40} onBlur={handleOnBlurArraySize} onChange={handleSizeChange} value={generateArrayform?.arraySize} id={"arraySize"} type="number" name="arraySize" placeholder="Enter the size of array"/>
-                        {/* <span>{generateArrayform.arraySize}</span> */}
-                    <div className="flex p-6 pl-0">
-                        <ButtonComponent disabled={(engineRef.current?.getState() === 'running' || engineRef.current?.getState() === 'paused')} label="Generate Random Array" onClick={generateRandomArray}/>
+                         <p className="text-xs text-gray-400 mt-1">Range: 5-40</p>
+                    <div className="flex pt-6">
+                        <ButtonComponent  uitype={'primary'} disabled={(engineState === 'running' || engineState === 'paused')} label="Generate Random Array" onClick={resetAndGenerateNewArray}/>
                     </div>
                     </div>
                 </form>
             </div>
-            <div>
-                <form>
+            <div className="flex flex-col gap-4 sm:gap-6">
+                <form className="w-full">
                     <div className="flex-1 flex flex-col justify-evenly ">
                             <div className="flex flex-row items-center justify-start p-6 pb-0">
-                                <label htmlFor="algorithm" className="pr-2">Algorithm</label>
+                                <label htmlFor="algorithm" className="block text-sm font-medium text-gray-700 mb-1.5 pr-2">Algorithm</label>
                                 <Dropdown  handleOnChange={handleAlgorithmChange} name="algorithm"/>
                             </div>
                         
                             <div className="flex flex-row items-center justify-start p-6">
                                 <label htmlFor="Speed" className="mb-1 pr-2">Speed</label>
-                                <InputField className={'rounded-none border-0'} min={"2"}  onChange={handleSpeedChange} value={visualizerform.speed} id={"Speed"} type="range" name="Speed" placeholder="Enter speed" />
+                                <InputField disabled={(engineState === 'running' || engineState === 'paused')} className={'rounded-none border-0'} min={"2"}  onChange={handleSpeedChange} value={visualizerform.speed} id={"Speed"} type="range" name="Speed" placeholder="Enter speed" />
                                 <span className="pl-2">{`${visualizerform.speed}x`}</span>
                             </div>
                     </div>
-                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4 gap-4">
-                            {/* <div className="flex"> */}
-                                <ButtonComponent disabled={!visualizerform.algorithm.length || (engineRef.current?.getState() === 'running' || engineRef.current?.getState() === 'paused')} label="Start" onClick={startSorting}/>
-                            {/* </div> */}
-                            {/* <div className="flex"> */}
-                                <ButtonComponent disabled={!visualizerform.algorithm.length} label="Pause" onClick={pauseAnimation}/>
-                            {/* </div> */}
-                            {/* <div className="flex"> */}
-                                <ButtonComponent disabled={!visualizerform.algorithm.length} label="Resume" onClick={resumeAnimation}/>
-                            {/* </div> */}
-                            {/* <div className="flex"> */}
-                                <ButtonComponent disabled={!visualizerform.algorithm.length} label="Reset" onClick={resetAnimation}/>
-                            {/* </div> */}
-                    </div>
                 </form>
             </div>
-            <div className="flex-1 flex flex-col justify-evenly  p-4">
+             <div className="grid grid-cols-2 gap-3">
+                                <ButtonComponent disabled={(engineState === 'running' || engineState === 'paused')} label="Start" onClick={startSorting}/>
+                                <ButtonComponent disabled={!(engineState === 'running')} label="Pause" onClick={pauseAnimation}/>
+                                <ButtonComponent disabled={!(engineState === 'paused')} label="Resume" onClick={resumeAnimation}/>
+                                <ButtonComponent uitype="ghost" label="Reset" onClick={resetAndGenerateNewArray}/>
+            </div>
+            </div>
+            </div>
+        <div className="flex flex-col gap-6">
+            <div className="flex-1 flex flex-col sm:gap-6 pt-4">
                     <VisualizationInfoComponent {...statistics} />
             </div>
-            {/* <div className="flex flex-row justify-start p-4">
+            <div className="flex-1 flex flex-col sm:gap-6 pt-4">
                 <TimeComplexityInfo metadata={algorithmMetadata[visualizerform.algorithm as keyof typeof algorithmMetadata]}/>
-            </div> */}
+            </div>
+        </div>
         </div>
     </div>
   );

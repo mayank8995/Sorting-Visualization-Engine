@@ -24,7 +24,8 @@ export type InputFieldType = ComponentProps<'input'> & {
 
 export type ButtonProps = ComponentProps<'button'>  & {
   label: string;
-  loader?: boolean
+  loader?: boolean;
+  uitype?: string;
 }
 
 export type DropdownProps = {
@@ -178,4 +179,17 @@ export type EngineState =
     write?: number;
     copy?: number;
     currentMinimum?: number;                                                                                                                     
+}
+
+export const barColors: Record<string, string> = {
+  normal:         'bg-slate-500',   // #64748b — idle, default
+  compare:        'bg-amber-400',   // #fbbf24 — actively being compared
+  currentMinimum: 'bg-yellow-300',  // #fde047 — tracked min (selection sort) — lighter than compare, distinct
+  swap:           'bg-rose-500',    // #f43f5e — actively swapping positions
+  shift:          'bg-orange-400',  // #fb923c — shifting element right (insertion sort)
+  insert:         'bg-pink-500',    // #ec4899 — inserting into final slot
+  write:          'bg-cyan-500',    // #06b6d4 — writing a value (merge sort output, etc.)
+  copy:           'bg-sky-400',     // #38bdf8 — copying to temp/aux array
+  divide:         'bg-violet-400',  // #a78bfa — partition/split boundary marker (quick/merge sort)
+  sorted:         'bg-[#534ab7]',   // your brand purple — final, confirmed in place
 }

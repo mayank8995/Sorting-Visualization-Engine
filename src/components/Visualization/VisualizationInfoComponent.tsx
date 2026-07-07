@@ -1,195 +1,151 @@
 import React from "react";
 import type { Statistics } from "../../utils/types";
 import { options } from "../../utils/constant";
-
 export const VisualizationInfoComponent = ({comparisons,swaps,message, speed, total, progress, algorithm, shift, insert, divide, write, currentMinimum}:Statistics) => {
-  return (
-    <React.Fragment>
-    {((algorithm === options[0].value)) ? <div className='flex flex-col flex-1 justify-evenly'>
-        <h1 className="text-lg font-semibold ">
-         Statistics
-        </h1>
-        <div>
-        <span className="text-sm ">
-        Comparisons(count): {comparisons}
-        </span>
+  return <React.Fragment>
+  {(algorithm === options[0].value) ? <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-5 flex flex-col gap-3">
+      <h3 className="text-base font-semibold text-gray-900 mb-1">Statistics</h3>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Comparisons</span>
+        <span className="font-semibold text-gray-900">{comparisons}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Swaps</span>
+        <span className="font-semibold text-gray-900">{swaps}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Current step</span>
+        <span className="font-semibold text-gray-900">{message ? message : '—'}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Total steps</span>
+        <span className="font-semibold text-gray-900">{total}</span>
+      </div>
+
+      <div className="mt-2">
+        <div className="flex justify-between text-sm mb-1">
+          <span className="text-gray-500">Progress</span>
+          <span className="font-semibold text-gray-900">{progress}</span>
         </div>
-        <div>      
-      <span className="text-sm ">
-        Swaps(count): {swaps}
-      </span>
+        <div className="w-full h-2 rounded-full bg-gray-200 overflow-hidden">
+          <div className="h-full bg-[#534ab7] transition-all" style={{width: `${progress}`}}></div>
         </div>
-      <div>      
-      <span className="text-sm ">
-        Current step: {message}
-      </span>
+      </div>
+
+      <div className="flex justify-between text-sm pt-2 border-t border-gray-200 mt-1">
+        <span className="text-gray-500">Speed</span>
+        <span className="font-semibold text-gray-900">{speed}</span>
+      </div>
+    </div> : (algorithm === options[1].value) ? <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-5 flex flex-col gap-3">
+      <h3 className="text-base font-semibold text-gray-900 mb-1">Statistics</h3>
+         <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Comparisons</span>
+        <span className="font-semibold text-gray-900">{comparisons}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Swaps</span>
+        <span className="font-semibold text-gray-900">{swaps}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Current step</span>
+        <span className="font-semibold text-gray-900">{message ? message : '—'}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Total steps</span>
+        <span className="font-semibold text-gray-900">{total}</span>
+      </div>
+
+      <div className="mt-2">
+        <div className="flex justify-between text-sm mb-1">
+          <span className="text-gray-500">Progress</span>
+          <span className="font-semibold text-gray-900">{progress}</span>
         </div>
-        <div>      
-      <span className="text-sm ">
-        Total steps: {total}
-      </span>
+         <div className="w-full h-2 rounded-full bg-gray-200 overflow-hidden">
+          <div className="h-full bg-[#534ab7] transition-all" style={{width: `${progress}`}}></div>
         </div>
-        <div  className="flex flex-row justify-start items-center">
-          <span className="text-sm ">
-            Progress:
-         </span>
-        <div className={`m-2 h-6 w-80 bg-gray-200`}>
-           <div style={{width: `${progress}`}} className={`flex items-center text-sm  h-6 bg-linear-to-r dark:bg-linear-to-r from-violet-600 to-indigo-700`}>
-            <span className="pl-2 text-slate-100 font-semibold">
-              {progress}
-            </span>
-           </div>
+      </div>
+
+      <div className="flex justify-between text-sm pt-2 border-t border-gray-200 mt-1">
+        <span className="text-gray-500">Speed</span>
+        <span className="font-semibold text-gray-900">{speed}</span>
+      </div>
+    </div> : (algorithm === options[2].value) ? <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-5 flex flex-col gap-3">
+      <h3 className="text-base font-semibold text-gray-900 mb-1">Statistics</h3>
+          <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Comparisons</span>
+        <span className="font-semibold text-gray-900">{comparisons}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Insertion</span>
+        <span className="font-semibold text-gray-900">{insert}</span>
+      </div>
+       <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Shifting</span>
+        <span className="font-semibold text-gray-900">{shift}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Current step</span>
+        <span className="font-semibold text-gray-900">{message ? message : '—'}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Total steps</span>
+        <span className="font-semibold text-gray-900">{total}</span>
+      </div>
+
+      <div className="mt-2">
+        <div className="flex justify-between text-sm mb-1">
+          <span className="text-gray-500">Progress</span>
+          <span className="font-semibold text-gray-900">{progress}</span>
         </div>
+        <div className="w-full h-2 rounded-full bg-gray-200 overflow-hidden">
+          <div className="h-full bg-[#534ab7] transition-all" style={{width: `${progress}`}}></div>
         </div>
-        <div>      
-      <span className="text-sm ">
-        Speed: {speed}
-      </span>
+      </div>
+
+      <div className="flex justify-between text-sm pt-2 border-t border-gray-200 mt-1">
+        <span className="text-gray-500">Speed</span>
+        <span className="font-semibold text-gray-900">{speed}</span>
+      </div>
+    </div> : (algorithm === options[3].value) ? <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-5 flex flex-col gap-3">
+      <h3 className="text-base font-semibold text-gray-900 mb-1">Statistics</h3>
+         <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Comparisons</span>
+        <span className="font-semibold text-gray-900">{comparisons}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Dividing</span>
+        <span className="font-semibold text-gray-900">{divide}</span>
+      </div>
+       <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Writing</span>
+        <span className="font-semibold text-gray-900">{write}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Current step</span>
+        <span className="font-semibold text-gray-900">{message ? message : '—'}</span>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span className="text-gray-500">Total steps</span>
+        <span className="font-semibold text-gray-900">{total}</span>
+      </div>
+
+      <div className="mt-2">
+        <div className="flex justify-between text-sm mb-1">
+          <span className="text-gray-500">Progress</span>
+          <span className="font-semibold text-gray-900">{progress}</span>
         </div>
-    </div> : (algorithm === options[1].value) ?  <div className='flex flex-col flex-1 justify-evenly mb-2'>
-        <h1 className="text-lg font-semibold">
-         Statistics
-        </h1>
-        <div>
-        <span className="text-sm ">
-        Current Minimum(count): {currentMinimum}
-        </span>
+        <div className="w-full h-2 rounded-full bg-gray-200 overflow-hidden">
+          <div className="h-full bg-[#534ab7] transition-all" style={{width: `${progress}`}}></div>
         </div>
-        <div>
-        <span className="text-sm ">
-        Comparisons(count): {comparisons}
-        </span>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Swaps(count): {swaps}
-      </span>
-        </div>
-      <div>      
-      <span className="text-sm ">
-        Current step: {message}
-      </span>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Total steps: {total}
-      </span>
-        </div>
-        <div  className="flex flex-row justify-start items-center">
-          <span className="text-sm ">
-            Progress:
-         </span>
-        <div className={`m-2 h-6 w-80 bg-gray-200`}>
-           <div style={{width: `${progress}`}} className={`flex items-center text-sm  h-6 bg-linear-to-r dark:bg-linear-to-r from-violet-600 to-indigo-700`}>
-            <span className="pl-2 text-slate-100 font-semibold">
-              {progress}
-            </span>
-           </div>
-        </div>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Speed: {speed}
-      </span>
-        </div>
-    </div> :
-     (algorithm === options[2].value) ? <div className='flex flex-col flex-1 justify-evenly mb-2'>
-        <h1 className="text-lg font-semibold">
-         Statistics
-        </h1>
-        <div>
-        <span className="text-sm ">
-        Comparisons(count): {comparisons}
-        </span>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Insertion(count): {insert}
-      </span>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Shifting(count): {shift}
-      </span>
-        </div>
-      <div>      
-      <span className="text-sm ">
-        Current step: {message}
-      </span>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Total steps: {total}
-      </span>
-        </div>
-        <div  className="flex flex-row justify-start items-center">
-          <span className="text-sm ">
-            Progress:
-         </span>
-        <div className={`m-2 h-6 w-80 bg-gray-200`}>
-           <div style={{width: `${progress}`}} className={`flex items-center text-sm  h-6 bg-linear-to-r dark:bg-linear-to-r from-violet-600 to-indigo-700`}>
-            <span className="pl-2 text-slate-100 font-semibold">
-              {progress}
-            </span>
-           </div>
-        </div>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Speed: {speed}
-      </span>
-        </div>
-    </div> : (algorithm === options[3].value) ? <div className='flex flex-col flex-1 justify-evenly mb-2'>
-        <h1 className="text-lg font-semibold">
-         Statistics
-        </h1>
-        <div>
-        <span className="text-sm ">
-        Comparisons(count): {comparisons}
-        </span>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Dividing(count): {divide}
-      </span>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Writing(count): {write}
-      </span>
-        </div>
-      <div>      
-      <span className="text-sm ">
-        Current step: {message}
-      </span>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Total steps: {total}
-      </span>
-        </div>
-        <div  className="flex flex-row justify-start items-center">
-          <span className="text-sm ">
-            Progress:
-         </span>
-        <div className={`m-2 h-6 w-80 bg-gray-200`}>
-           <div style={{width: `${progress}`}} className={`flex items-center text-sm  h-6 bg-linear-to-r dark:bg-linear-to-r from-violet-600 to-indigo-700`}>
-            <span className="pl-2 text-slate-100 font-semibold">
-              {progress}
-            </span>
-           </div>
-        </div>
-        </div>
-        <div>      
-      <span className="text-sm ">
-        Speed: {speed}
-      </span>
-        </div>
+      </div>
+
+      <div className="flex justify-between text-sm pt-2 border-t border-gray-200 mt-1">
+        <span className="text-gray-500">Speed</span>
+        <span className="font-semibold text-gray-900">{speed}</span>
+      </div>
     </div> : <React.Fragment></React.Fragment>
-  }
-   
+    }
     </React.Fragment>
-  );
 };
 
 export default VisualizationInfoComponent;
