@@ -1,7 +1,7 @@
 import React from "react";
 import type { Statistics } from "../../utils/types";
 import { options } from "../../utils/constant";
-export const VisualizationInfoComponent = ({comparisons,swaps,message, speed, total, progress, algorithm, shift, insert, divide, write, currentMinimum}:Statistics) => {
+export const VisualizationInfoComponent = ({comparisons,swaps,message, speed, total, progress, algorithm, shift, insert, divide, write}:Statistics) => {
   return <React.Fragment>
   {(algorithm === options[0].value) ? <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-5 flex flex-col gap-3">
       <h3 className="text-base font-semibold text-gray-900 mb-1">Statistics</h3>
