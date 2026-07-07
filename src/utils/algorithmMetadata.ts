@@ -25,6 +25,14 @@ export const algorithmMetadata = {
         space: "O(1)",
         stable: "Yes",
         inPlace: "Yes",
-    }
-    
+    },
+    merge: {
+    name: "Merge Sort",
+    best: "O(n log n)",
+    average: "O(n log n)",
+    worst: "O(n log n)",
+    space: "O(n)",
+    stable: "Yes",
+    inPlace: "No",
+}   
 }

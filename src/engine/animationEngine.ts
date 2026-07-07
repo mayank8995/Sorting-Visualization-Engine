@@ -9,7 +9,8 @@ export class AnimationEngine {
   private speed = 2;
 
   constructor(
-    private executeInstruction: (instruction: Instruction) => Promise<void>
+    private executeInstruction: (instruction: Instruction) => Promise<void>,
+    private onStateChange?: (state: EngineState) => void
   ) {}
 
   loadInstructions(instructions: Instruction[]) {
@@ -17,14 +18,17 @@ export class AnimationEngine {
     this.instructions = instructions;
     console.log("this.instructions>>>",this.instructions)
     this.currentInstructionIndex = 0;
-    this.state = "idle";
+    this.updateState("idle")
+    // this.state = "idle";
   }
 
   start() {
     if (this.instructions.length === 0) return;
     if (this.state === "running") return;
 
-    this.state = "running";
+    this.updateState("running")
+    // this.state = "running";
+
     this.play();
   }
 
@@ -32,7 +36,8 @@ export class AnimationEngine {
     if (this.state !== "running") return;
 
     if (this.currentInstructionIndex >= this.instructions.length) {
-        this.state = "finished";
+          this.updateState("finished")
+        // this.state = "finished";
         return;
     }
 
@@ -56,24 +61,28 @@ export class AnimationEngine {
         }
 
 pause() {
-    if (this.state !== "running") return;
+    if (this.state !== "running"){
+      return;
+    } 
+    this.updateState("paused")
 
-    this.state = "paused";
+    // this.state = "paused";
 }
 
 resume() {
     if (this.state !== "paused") return;
 
-    this.state = "running";
+    // this.state = "running";
+    this.updateState("running")
+
 
     this.play();
 }
 
   reset() {
-
-
     this.currentInstructionIndex = 0;
-    this.state = "idle";
+    this.updateState("idle")
+    // this.state = "idle";
 }
 
   setSpeed(speed: number) {
@@ -84,6 +93,10 @@ resume() {
     return this.speed;
   }
 
+  updateState(state: EngineState){
+    this.state = state;
+    this.onStateChange?.(state);
+  }
   getState(){
     return this.state;
   }
