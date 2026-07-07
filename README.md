@@ -3,7 +3,7 @@
 An interactive Sorting Algorithm Visualizer built with **React**, **TypeScript**, and **Tailwind CSS** that demonstrates how different sorting algorithms work through smooth animations and user-controlled playback.
 
 The project focuses on understanding the internal working of sorting algorithms rather than just displaying the final sorted output.
-
+https://sorting-animation-visualizer.netlify.app/
 ---
 
 ## ✨ Features
@@ -201,5 +201,3 @@ This project explores:
 ## 📄 License
 
 MIT
-
-https://sorting-animation-visualizer.netlify.app/
